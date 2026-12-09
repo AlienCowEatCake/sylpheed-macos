@@ -122,7 +122,7 @@ EOF
     cat << EOF > "${HOME}/gtk/inst/lib/pkgconfig/zlib.pc"
 Name: zlib
 Description: zlib compression library
-Version: 1.3.2
+Version: 1.4
 
 Requires:
 Libs: -lz
