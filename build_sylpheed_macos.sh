@@ -321,7 +321,7 @@ function sign() {
 }
 function notarize() {
     if [ -z "${ADHOC_SIGN+x}" ] ; then
-        /usr/bin/python3 "${SOURCE_DIR}/scripts/MacNotarizer.py" \
+        /usr/bin/python3 -B -u "${SOURCE_DIR}/scripts/MacNotarizer.py" \
             --application "${1}" \
             --primary-bundle-id "${2}" \
             --username "${NOTARIZE_USERNAME}" \
@@ -336,7 +336,7 @@ notarize "${INSTALL_DIR}/Sylpheed.app" "${BUNDLE_IDENTIFIER}"
 
 pushd "${INSTALL_DIR}" >/dev/null
 cp "${SOURCE_DIR}/misc/README.rtf" ./
-/usr/bin/python3 "${SOURCE_DIR}/scripts/DMGCustomizer.py"
+/usr/bin/python3 -B -u "${SOURCE_DIR}/scripts/DMGCustomizer.py"
 popd >/dev/null
 
 hdiutil create -format UDBZ -fs HFS+ -srcfolder "Sylpheed" -volname "Sylpheed" "Sylpheed_${BUNDLE_VERSION}.dmg"
