@@ -167,12 +167,12 @@
 
   <!-- https://github.com/PCRE2Project/pcre2/releases/ -->
   <autotools id="libpcre2" autogen-sh="configure" autogenargs="--disable-dependency-tracking --disable-static --enable-unicode --enable-pcre2-16 --enable-pcre2-32 --enable-newline-is-any --enable-jit">
-    <branch repo="github-tarball" module="PCRE2Project/pcre2/releases/download/pcre2-${version}/pcre2-${version}.tar.bz2" version="10.49"/>
+    <branch repo="github-tarball" module="PCRE2Project/pcre2/releases/download/pcre2-${version}/pcre2-${version}.tar.bz2" version="10.50"/>
   </autotools>
 
   <!-- https://download.gnome.org/sources/glib/ -->
   <meson id="glib" mesonargs="--buildtype=release -Dlibmount=disabled -Dman=false -Dman-pages=disabled -Ddtrace=disabled -Dsystemtap=disabled -Dsysprof=disabled -Ddocumentation=false -Dtests=false -Dinstalled_tests=false -Dintrospection=disabled">
-    <branch module="glib/2.90/glib-${version}.tar.xz" version="2.90.2">
+    <branch module="glib/2.90/glib-${version}.tar.xz" version="2.90.3">
       <patch file="glib/0001-GLIB-disable-utimensat.patch" strip="1"/>
       <patch file="glib/0002-GLIB-disable-pipe2.patch" strip="1"/>
     </branch>
